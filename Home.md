@@ -52,6 +52,26 @@ Click **Save** to apply the changes.
 > [!CAUTION]
 > Without correctly configuring the paths to **yt-dlp** and **ffmpeg** in this panel, the application cannot guarantee that downloads will be processed properly.
 
+## 🔐 LOGIN AND AUTHENTICATION
+
+To access the application, you must log in. The system uses a JWT‑based authentication model that ensures secure communication with the Azure API on every request.
+
+### 1. System Access
+When the application starts, the Login Panel will appear. Enter the credentials:
+
+- **Email** 
+- **Password**
+
+### 2. “Remember Me” Function
+
+The application includes a component called **RememberHelper**, designed to improve the user experience.
+
+- **How it works:** If you check the **“Remember me”** option, the application will securely store your email and session token in a local file named `.ytdlgui_token` located in your user folder.
+
+- **Benefit:** The next time you open the application, you won’t need to re‑enter your credentials; you will be taken directly to the main panel.
+
+
+
 
 
 
