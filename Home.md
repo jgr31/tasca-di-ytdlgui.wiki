@@ -38,7 +38,7 @@ Since the project is executed from an IDE (such as NetBeans, IntelliJ, or Eclips
 
 ## 3. Initial Setup (Preferences Panel)
 
-When opening the application for the first time, you must specify where the download engines are located. Without this step, downloads will fail.
+When opening the application for the first time, you must specify where the download engines are located. 
 
 - Go to **Edit > Preferences**.
 - In the **Preferences Panel**, use the *Browse* buttons to locate the following files:
@@ -48,6 +48,9 @@ When opening the application for the first time, you must specify where the down
 - *(Optional)* **Network Settings:** If you want to limit download speed, enable the **Limit Speed** checkbox and enter the value in KB/s.
 
 Click **Save** to apply the changes.
+
+> [!CAUTION]
+> Without correctly configuring the paths to **yt-dlp** and **ffmpeg** in this panel, the application cannot guarantee that downloads will be processed properly.
 
 
 
