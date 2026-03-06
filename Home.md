@@ -14,6 +14,41 @@ With the `MediaPollingComponent`, and after a successful authentication, the ses
 - **Error Management** — Automatically generates a report whenever an issue occurs, helping identify what went wrong.
 - **User Interface (UX)** — Built with Java Swing.
 
+# 🚀 INSTALLATION AND GETTING STARTED
+
+Setting up the environment requires **three steps**.
+
+## 1. Prerequisites (Dependencies)
+
+Before running the application, make sure the following components are installed on your system:
+- **Java Runtime Environment** (JRE / JDK 17 or higher).
+- **yt-dlp** — the download engine. Download the executable (.exe for Windows) from its [official repository](https://github.com/yt-dlp/yt-dlp.git).
+- **FFmpeg** — required for format conversion and for merging high‑quality audio and video tracks. You can download it from [ffmpeg.org](https://www.ffmpeg.org/).
+
+> [!TIP]
+> It is recommended to store `yt-dlp.exe` and `ffmpeg.exe` in a dedicated folder (for example: `C:\Tools\ytdlp\`) so you can easily locate them in the next step.
+
+## 2. Environment Setup
+
+Since the project is executed from an IDE (such as NetBeans, IntelliJ, or Eclipse), follow these steps:
+
+- **Cloning** — Follow the instructions in the `README.md` to download the source code.
+- **Dependencies** — The project uses the Jackson library for JSON handling. Make sure all dependencies are correctly downloaded.
+- **Execution** — Run the main class `MainFrame.java` to start the application.
+
+## 3. Initial Setup (Preferences Panel)
+
+When opening the application for the first time, you must specify where the download engines are located. Without this step, downloads will fail.
+
+- Go to **Edit > Preferences**.
+- In the **Preferences Panel**, use the *Browse* buttons to locate the following files:
+  - **yt-dlp Path:** Select the `yt-dlp.exe` file.
+  - **FFmpeg Path:** Select the `ffmpeg.exe` file.
+- **Download Folder:** By default, the application uses your user’s *Downloads* folder, but you can change it here.  
+- *(Optional)* **Network Settings:** If you want to limit download speed, enable the **Limit Speed** checkbox and enter the value in KB/s.
+
+Click **Save** to apply the changes.
+
 
 
 
