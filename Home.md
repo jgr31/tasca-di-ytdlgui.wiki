@@ -56,6 +56,9 @@ Click **Save** to apply the changes.
 
 To access the application, you must log in. The system uses a JWT‑based authentication model that ensures secure communication with the Azure API on every request.
 
+<img width="307" height="315" alt="image" src="https://github.com/user-attachments/assets/44f4d37a-90aa-4fb8-a0cf-bbac14109797" />
+
+
 ### 1. System Access
 When the application starts, the Login Panel will appear. Enter the credentials:
 
@@ -68,7 +71,79 @@ The application includes a component called **RememberHelper**, designed to impr
 
 - **How it works:** If you check the **“Remember me”** option, the application will securely store your email and session token in a local file named `.ytdlgui_token` located in your user folder.
 
-- **Benefit:** The next time you open the application, you won’t need to re‑enter your credentials; you will be taken directly to the main panel.
+- **Benefit:** The next time you open the application, you won’t need to re‑enter your username.
+
+### 3. Post‑Login Flow (Synchronization)
+
+- **Token Validation:** The `ApiClient` sends your credentials to Microsoft Azure for verification.
+- **Polling Activation:** Once the login is successful, the system transfers the token to the `MediaPollingComponent`.
+- **Monitoring Start:** At this point, the “Library” and “Downloader” menus become unlocked, and the application begins checking for new cloud files every 10 seconds (default interval).
+
+### 4. Logging Out
+
+<img width="150" height="94" alt="image" src="https://github.com/user-attachments/assets/6d45041e-d021-4561-af09-46c3163e3b4d" />
+
+
+If you want to switch accounts or simply clear your stored login data:
+
+- Go to **File > Logout**.
+
+The system will call `RememberHelper.clear()` to remove the stored token from disk and safely return you to the login screen.
+
+---
+
+> [!NOTE]  
+> If you experience connection errors during login, check the **Troubleshooting** section to ensure your firewall is not blocking requests to `azurewebsites.net`.
+
+## 🚀 MAIN FEATURES
+
+Once authenticated, you will access to the main panel.  
+YTDL‑GUI organizes its tools into two areas to streamline the workflow.
+
+---
+
+### 1. Download Panel (Downloader)
+
+<img width="786" height="393" alt="image" src="https://github.com/user-attachments/assets/bfc101a0-90b2-497b-80e0-230afcc2e16c" />
+
+This is the main screen you will see after logging in. It allows you to obtain multimedia content easily.
+
+- **URL Input:** Paste the YouTube link into the top field. The application will automatically validate the format.
+- **Format Selection:** You can choose between:
+  - **MP4:** Downloads the full video with the best available quality.
+  - **MP3 / WAV:** Extracts audio only.
+- **Audio‑Only Mode:** A quick option to force audio‑only downloads regardless of the original format.
+- **Real‑Time Log:** At the bottom, a console displays exactly what `yt-dlp` is doing and the progress of the download.
+
+> [!TIP]  
+> If the download does not seem to progress, check in **Preferences** that the path to the `yt-dlp` executable is correct.
+
+---
+
+### 2. Media Library
+
+<img width="786" height="393" alt="image" src="https://github.com/user-attachments/assets/5c0fd9a7-684c-43eb-9097-21dd4922821d" />
+
+Accessible from **View > Library**, this is the management center for your locally downloaded files.
+
+- **Detailed View:** You will see a table showing the file name, size (MB), MIME type, and download date.
+- **Search & Filtering:** Use the search bar to find specific files by name or filter by categories (Music, Videos, etc.).
+- **File Management:**
+  - **Delete:** You can remove files directly from the application. This will delete the entry from the table and, optionally, the physical file from disk.
+- **Counter:** At the bottom, you will always see the total number of stored items.
+
+---
+
+### Extra: Real‑Time Synchronization (Cloud Sync)
+
+This is the feature managed by the `MediaPollingComponent`.
+
+- **Automatic Monitoring:** Every 10 seconds (configurable), the application checks the Azure API to see if new content has been uploaded by you or other users.
+- **Notifications:** If new files are detected on the DI Media NET server, the library will update automatically.
+- **Asynchronous Architecture:** All synchronization occurs in the background using threads.  
+  This means you can continue downloading videos while the app syncs with the cloud without freezing or slowing down.
+
+
 
 
 
