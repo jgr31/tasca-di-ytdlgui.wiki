@@ -38,6 +38,8 @@ Since the project is executed from an IDE (such as NetBeans, IntelliJ, or Eclips
 
 ## 3. Initial Setup (Preferences Panel)
 
+<img width="786" height="393" alt="image" src="https://github.com/user-attachments/assets/ebe65ed3-dd10-4f05-ab86-285b1cbceb8b" />
+
 When opening the application for the first time, you must specify where the download engines are located. 
 
 - Go to **Edit > Preferences**.
@@ -142,6 +144,9 @@ This is the feature managed by the `MediaPollingComponent`.
 - **Notifications:** If new files are detected on the DI Media NET server, the library will update automatically.
 - **Asynchronous Architecture:** All synchronization occurs in the background using threads.  
   This means you can continue downloading videos while the app syncs with the cloud without freezing or slowing down.
+---
+### Other Features
+- About Dialog: Information about the software's version and credits.
 
 
 
