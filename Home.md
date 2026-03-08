@@ -5,7 +5,7 @@ It serves as a graphical interface for the download engine [yt-dlp](https://gith
 
 With the `MediaPollingComponent`, and after a successful authentication, the session token is stored and the application synchronizes in real time with a REST API hosted on Microsoft Azure. This monitoring system enables the library to update automatically when new media is available in the cloud.
 
-## 💾 MAIN FEATURES
+## 💾 FEATURES
 
 - **Multimedia Downloading** — Supports downloading various file types, including MP3, MP4, and WAV.
 - **Media Library** — Includes a searchable filter for quick access to stored content.
@@ -34,7 +34,7 @@ Since the project is executed from an IDE (such as NetBeans, IntelliJ, or Eclips
 
 - **Cloning** — Follow the instructions in the `README.md` to download the source code.
 - **Dependencies** — The project uses the Jackson library for JSON handling. Make sure all dependencies are correctly downloaded.
-- **Execution** — Run the main class `MainFrame.java` to start the application.
+- **Execution** — Run the main class `Ytdlgui.java` to start the application.
 
 ## 3. Initial Setup (Preferences Panel)
 
@@ -97,7 +97,7 @@ The system will call `RememberHelper.clear()` to remove the stored token from di
 > [!NOTE]  
 > If you experience connection errors during login, check the **Troubleshooting** section to ensure your firewall is not blocking requests to `azurewebsites.net`.
 
-## 🚀 MAIN FEATURES
+# 🚀 MAIN FEATURES
 
 Once authenticated, you will access to the main panel.  
 YTDL‑GUI organizes its tools into two areas to streamline the workflow.
@@ -147,6 +147,42 @@ This is the feature managed by the `MediaPollingComponent`.
 ---
 ### Other Features
 - About Dialog: Information about the software's version and credits.
+
+# 🆘 TROUBLESHOOTING, FAQ, AND RESOURCES
+
+---
+
+## 🛠️ Troubleshooting
+
+### 1. The download button does nothing  
+**Cause:** The path to `yt-dlp` or `ffmpeg` is incorrect.
+
+**Solution:**  
+Go to **Edit > Preferences** and ensure that the paths point to the actual executable files.
+
+---
+
+# ❓ Frequently Asked Questions (FAQ)
+
+**Q: Is my login information safe?**  
+**A:** Yes. The application does not store your password locally. It only stores a session token (JWT) using the `RememberHelper`.
+
+**Q: Can I use this for platforms other than YouTube?**  
+**A:** Yes! While it is optimized for YouTube, the application uses **yt‑dlp** as its core engine, which supports [hundreds of websites](https://github.com/yt-dlp/yt-dlp/blob/master/supportedsites.md).
+
+
+# 📚 Resources and Dependencies
+
+The following open‑source tools were used for the development and operation of this project:
+
+| Resource        | Purpose                           | Link                     |
+|-----------------|-----------------------------------|---------------------------|
+| **yt‑dlp**      | Multimedia download engine.        | [Official GitHub](https://github.com/yt-dlp/yt-dlp.git)         |
+| **FFmpeg**      | Audio and video processing.        | [Official Website](https://www.ffmpeg.org/)          |
+
+
+
+
 
 
 
