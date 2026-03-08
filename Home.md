@@ -180,15 +180,16 @@ The following open‑source tools were used for the development and operation of
 | **yt‑dlp**      | Multimedia download engine.        | [Official GitHub](https://github.com/yt-dlp/yt-dlp.git)         |
 | **FFmpeg**      | Audio and video processing.        | [Official Website](https://www.ffmpeg.org/)          |
 
+# 🎓 CREDITS
 
+This project was developed by:
 
+- **Jordi Gelabert**
 
+### Powered by
 
+<img width="150" height="100" alt="Java Logo" src="https://github.com/user-attachments/assets/b008272f-a755-49c1-b39d-1ad533a4d90c" />
 
+and
 
-
-
-
-
-
-
+<img width="300" height="70" alt="Azure Logo" src="https://github.com/user-attachments/assets/fd979b27-6870-40b8-94a3-a11cc747fc1a" />
